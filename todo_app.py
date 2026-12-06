@@ -40,7 +40,22 @@ class Task:
 
     @classmethod
     def from_dict(cls, d: dict) -> "Task":
-        return cls(**{k: v for k, v in d.items() if k in cls.__dataclass_fields__})
+        if not isinstance(d, dict):
+            raise ValueError("task is not an object")
+        text = d.get("text")
+        if not isinstance(text, str) or not text.strip():
+            raise ValueError("task text missing")
+        priority = d.get("priority") if d.get("priority") in ("normal", "high", "urgent") else "normal"
+        created = str(d.get("created_at") or d.get("createdAt") or date.today())
+        if "T" in created:
+            created = created[:10]
+        return cls(
+            id=str(d.get("id") or uuid.uuid4()),
+            text=text.strip()[:500],
+            done=bool(d.get("done")),
+            priority=priority,
+            created_at=created[:32],
+        )
 
 
 # ── i18n ─────────────────────────────────────────────────────────────────────
@@ -78,6 +93,7 @@ I18N = {
         "lang_label": "语言",
         "edit_save": "保存",
         "edit_cancel": "取消",
+        "edit_title": "编辑任务",
     },
     "en": {
         "app_title": "Listify · Todo",
@@ -111,9 +127,10 @@ I18N = {
         "lang_label": "Language",
         "edit_save": "Save",
         "edit_cancel": "Cancel",
+        "edit_title": "Edit task",
     },
     "ja": {
-        "app_title": "清単 · Listify",
+        "app_title": "リスト · Listify",
         "placeholder": "タスクを追加… (Enterで確定)",
         "btn_add": "追加",
         "btn_export": "エクスポート",
@@ -144,13 +161,119 @@ I18N = {
         "lang_label": "言語",
         "edit_save": "保存",
         "edit_cancel": "キャンセル",
+        "edit_title": "タスクを編集",
+    },
+    "ko": {
+        "app_title": "Listify · 할 일",
+        "placeholder": "할 일 추가… (Enter)",
+        "btn_add": "추가",
+        "btn_export": "내보내기",
+        "btn_import": "가져오기",
+        "btn_clear": "완료 삭제",
+        "tab_all": "전체",
+        "tab_pending": "미완료",
+        "tab_done": "완료",
+        "lbl_priority": "우선순위",
+        "pri_normal": "보통",
+        "pri_high": "중요",
+        "pri_urgent": "긴급",
+        "lbl_total": "전체",
+        "lbl_pending": "미완료",
+        "lbl_done": "완료",
+        "empty": "할 일 없음",
+        "msg_added": "추가됨",
+        "msg_deleted": "삭제됨",
+        "msg_exported": "내보낸 파일:",
+        "msg_imported": "{}개를 가져왔습니다",
+        "msg_cleared": "완료 항목을 지웠습니다",
+        "msg_empty_input": "내용을 입력해 주세요",
+        "confirm_delete": "이 할 일을 삭제할까요?",
+        "confirm_clear": "완료된 할 일을 모두 지울까요?",
+        "theme_dark": "어두운 테마",
+        "theme_light": "밝은 테마",
+        "file_type": "JSON 파일",
+        "lang_label": "언어",
+        "edit_save": "저장",
+        "edit_cancel": "취소",
+        "edit_title": "할 일 수정",
+    },
+    "es": {
+        "app_title": "Listify · Tareas",
+        "placeholder": "Añadir una tarea… (Enter)",
+        "btn_add": "Añadir",
+        "btn_export": "Exportar",
+        "btn_import": "Importar",
+        "btn_clear": "Borrar hechas",
+        "tab_all": "Todas",
+        "tab_pending": "Pendientes",
+        "tab_done": "Hechas",
+        "lbl_priority": "Prioridad",
+        "pri_normal": "Normal",
+        "pri_high": "Importante",
+        "pri_urgent": "Urgente",
+        "lbl_total": "Total",
+        "lbl_pending": "Pendientes",
+        "lbl_done": "Hechas",
+        "empty": "No hay tareas",
+        "msg_added": "Añadida",
+        "msg_deleted": "Eliminada",
+        "msg_exported": "Exportado a:",
+        "msg_imported": "Se importaron {} tareas",
+        "msg_cleared": "Tareas hechas borradas",
+        "msg_empty_input": "Escribe algo",
+        "confirm_delete": "¿Eliminar esta tarea?",
+        "confirm_clear": "¿Borrar todas las tareas hechas?",
+        "theme_dark": "Tema oscuro",
+        "theme_light": "Tema claro",
+        "file_type": "Archivo JSON",
+        "lang_label": "Idioma",
+        "edit_save": "Guardar",
+        "edit_cancel": "Cancelar",
+        "edit_title": "Editar tarea",
+    },
+    "fr": {
+        "app_title": "Listify · Tâches",
+        "placeholder": "Ajouter une tâche… (Entrée)",
+        "btn_add": "Ajouter",
+        "btn_export": "Exporter",
+        "btn_import": "Importer",
+        "btn_clear": "Effacer faites",
+        "tab_all": "Toutes",
+        "tab_pending": "À faire",
+        "tab_done": "Faites",
+        "lbl_priority": "Priorité",
+        "pri_normal": "Normale",
+        "pri_high": "Importante",
+        "pri_urgent": "Urgente",
+        "lbl_total": "Total",
+        "lbl_pending": "À faire",
+        "lbl_done": "Faites",
+        "empty": "Aucune tâche",
+        "msg_added": "Ajoutée",
+        "msg_deleted": "Supprimée",
+        "msg_exported": "Exporté vers :",
+        "msg_imported": "{} tâches importées",
+        "msg_cleared": "Tâches faites effacées",
+        "msg_empty_input": "Écrivez quelque chose",
+        "confirm_delete": "Supprimer cette tâche ?",
+        "confirm_clear": "Effacer toutes les tâches faites ?",
+        "theme_dark": "Thème sombre",
+        "theme_light": "Thème clair",
+        "file_type": "Fichier JSON",
+        "lang_label": "Langue",
+        "edit_save": "Enregistrer",
+        "edit_cancel": "Annuler",
+        "edit_title": "Modifier la tâche",
     },
 }
 
 LANGUAGES = {
-    "zh": "🇨🇳 简体中文",
-    "en": "🇺🇸 English",
-    "ja": "🇯🇵 日本語",
+    "zh": "简体中文",
+    "en": "English",
+    "ja": "日本語",
+    "ko": "한국어",
+    "es": "Español",
+    "fr": "Français",
 }
 
 # ── Themes ────────────────────────────────────────────────────────────────────
@@ -226,11 +349,16 @@ class ListifyApp:
     def _load_config(self):
         try:
             if os.path.exists(self.CONFIG_FILE):
-                cfg = json.loads(open(self.CONFIG_FILE).read())
+                with open(self.CONFIG_FILE, encoding="utf-8") as f:
+                    cfg = json.load(f)
                 self.current_lang = cfg.get("lang", "zh")
                 self.current_theme = cfg.get("theme", "light")
         except Exception:
             pass
+        if self.current_lang not in I18N:
+            self.current_lang = "zh"
+        if self.current_theme not in THEMES:
+            self.current_theme = "light"
 
     def _save_config(self):
         try:
@@ -243,9 +371,16 @@ class ListifyApp:
     def _load_tasks(self):
         try:
             if os.path.exists(self.SAVE_FILE):
-                data = json.loads(open(self.SAVE_FILE).read())
+                with open(self.SAVE_FILE, encoding="utf-8") as f:
+                    data = json.load(f)
                 tasks_data = data if isinstance(data, list) else data.get("tasks", [])
-                self.tasks = [Task.from_dict(d) for d in tasks_data]
+                loaded = []
+                for item in tasks_data:
+                    try:
+                        loaded.append(Task.from_dict(item))
+                    except Exception:
+                        continue
+                self.tasks = loaded
         except Exception:
             self.tasks = []
 
@@ -390,7 +525,9 @@ class ListifyApp:
         self.scrollbar.grid(row=0, column=1, sticky="ns")
 
         self.canvas.bind_all("<MouseWheel>",
-            lambda e: self.canvas.yview_scroll(-1*(e.delta//120), "units"))
+            lambda e: self.canvas.yview_scroll(int(-1 * (e.delta / 120)) if e.delta else 0, "units"))
+        self.canvas.bind_all("<Button-4>", lambda e: self.canvas.yview_scroll(-1, "units"))
+        self.canvas.bind_all("<Button-5>", lambda e: self.canvas.yview_scroll(1, "units"))
 
         # Bottom bar
         bottom = tk.Frame(self.main_frame, pady=10)
@@ -480,9 +617,13 @@ class ListifyApp:
     def _apply_lang(self):
         t = I18N[self.current_lang]
         self.root.title(t["app_title"])
-        self.task_input.delete(0, "end")
-        # Placeholder workaround
-        self._set_placeholder(t["placeholder"])
+        typed = self.task_input.get()
+        previous = getattr(self, "_placeholder_text", None)
+        if typed == "" or typed == previous:
+            self.task_input.delete(0, "end")
+            self._set_placeholder(t["placeholder"])
+        else:
+            self._placeholder_text = t["placeholder"]
         self.add_btn.configure(text=t["btn_add"])
         self.lbl_priority.configure(text=t["lbl_priority"] + ":")
         for p in ["normal", "high", "urgent"]:
@@ -558,14 +699,59 @@ class ListifyApp:
     def select_priority(self, p: str):
         self.current_priority = p
         th = THEMES[self.current_theme]
-        colors = {
-            "normal": (th["bg2"], th["text2"]),
-            "high":   ("#FFF0E0", "#B06020"),
-            "urgent": ("#FAEAE8", th["danger"]),
-        }
         for x, btn in self.pri_btns.items():
-            bg, fg = colors[x] if x == p else (th["bg2"], th["text2"])
+            bg, fg = self._priority_colors(x) if x == p else (th["bg2"], th["text2"])
             btn.configure(bg=bg, fg=fg)
+
+    def _priority_colors(self, level: str):
+        th = THEMES[self.current_theme]
+        if self.current_theme == "dark":
+            colors = {
+                "normal": (th["bg2"], th["text2"]),
+                "high": ("#3a2a1c", "#e0b080"),
+                "urgent": ("#3a2220", "#e09088"),
+            }
+        else:
+            colors = {
+                "normal": (th["bg2"], th["text2"]),
+                "high": ("#FFF0E0", "#B06020"),
+                "urgent": ("#FAEAE8", th["danger"]),
+            }
+        return colors.get(level, (th["bg2"], th["text2"]))
+
+    def edit_task(self, task_id: str):
+        task = next((item for item in self.tasks if item.id == task_id), None)
+        if task is None:
+            return
+        t = I18N[self.current_lang]
+        win = tk.Toplevel(self.root)
+        win.title(t.get("edit_title", "Edit"))
+        win.transient(self.root)
+        win.resizable(False, False)
+        var = tk.StringVar(value=task.text)
+        entry = tk.Entry(win, textvariable=var, width=42, font=("Courier", 11))
+        entry.pack(padx=14, pady=(14, 8))
+        entry.focus_set()
+        entry.selection_range(0, "end")
+        row = tk.Frame(win)
+        row.pack(pady=(0, 14))
+
+        def commit(_event=None):
+            text = var.get().strip()
+            if text:
+                task.text = text[:500]
+                self._save_tasks()
+                self.render()
+            win.destroy()
+
+        def cancel(_event=None):
+            win.destroy()
+
+        tk.Button(row, text=t["edit_save"], command=commit).pack(side="left", padx=4)
+        tk.Button(row, text=t["edit_cancel"], command=cancel).pack(side="left", padx=4)
+        entry.bind("<Return>", commit)
+        entry.bind("<Escape>", cancel)
+        win.grab_set()
 
     def set_filter(self, f: str):
         self.current_filter = f
@@ -595,9 +781,20 @@ class ListifyApp:
             filetypes=[(t["file_type"], "*.json"), ("All", "*.*")])
         if path:
             try:
-                raw = json.loads(open(path, encoding="utf-8").read())
+                with open(path, encoding="utf-8") as f:
+                    raw = json.load(f)
                 tasks_data = raw if isinstance(raw, list) else raw.get("tasks", [])
-                self.tasks = [Task.from_dict(d) for d in tasks_data]
+                if not isinstance(tasks_data, list):
+                    raise ValueError("tasks")
+                loaded = []
+                for item in tasks_data:
+                    try:
+                        loaded.append(Task.from_dict(item))
+                    except Exception:
+                        continue
+                if tasks_data and not loaded:
+                    raise ValueError("no valid tasks")
+                self.tasks = loaded
                 self._save_tasks()
                 self.render()
                 self.status_var.set(t["msg_imported"].format(len(self.tasks)))
@@ -683,6 +880,7 @@ class ListifyApp:
         if task.done:
             lbl.configure(font=("Courier", 10))
         lbl.grid(row=0, column=2, sticky="ew", padx=(8, 0))
+        lbl.bind("<Double-Button-1>", lambda e, tid=task.id: self.edit_task(tid))
 
         # Meta row
         meta_frame = tk.Frame(card, bg=th["surface"])
@@ -690,11 +888,7 @@ class ListifyApp:
         tk.Label(meta_frame, text=task.created_at, font=("Courier", 7),
                   fg=th["text3"], bg=th["surface"]).pack(side="left")
         if task.priority != "normal":
-            badge_colors = {
-                "high": ("#FFF0E0", "#B06020"),
-                "urgent": ("#FAEAE8", th["danger"]),
-            }
-            bg_c, fg_c = badge_colors.get(task.priority, (th["bg2"], th["text2"]))
+            bg_c, fg_c = self._priority_colors(task.priority)
             pri_lbl_text = t[f"pri_{task.priority}"]
             tk.Label(meta_frame, text=pri_lbl_text, font=("Courier", 7),
                       bg=bg_c, fg=fg_c, padx=6, pady=1).pack(side="left", padx=6)

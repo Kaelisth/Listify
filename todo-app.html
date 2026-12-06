@@ -182,7 +182,8 @@
     font-size: 1.5rem;
     font-weight: 500;
     color: var(--accent);
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'DM Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
     line-height: 1;
   }
   .stat-label { font-size: 0.65rem; color: var(--text-3); letter-spacing: .08em; text-transform: uppercase; margin-top: 3px; }
@@ -318,13 +319,16 @@
   }
   .task-item.priority-high::before { background: #E8A060; }
   .task-item.priority-urgent::before { background: var(--danger); }
-  .task-item:hover { transform: translateY(-1px); box-shadow: var(--shadow-lg); border-color: var(--border); }
+  .task-item:hover { box-shadow: var(--shadow-lg); border-color: var(--border); }
   .task-item.done { opacity: .55; }
   .task-item.done:hover { opacity: .7; }
 
   /* Checkbox */
   .task-check {
     width: 20px; height: 20px;
+    padding: 0;
+    font: inherit;
+    color: inherit;
     border: 1.5px solid var(--border);
     border-radius: 6px;
     cursor: pointer;
@@ -378,11 +382,12 @@
   .task-actions {
     display: flex;
     gap: 4px;
-    opacity: 0;
+    opacity: 0.7;
     transition: opacity var(--transition);
     flex-shrink: 0;
   }
-  .task-item:hover .task-actions { opacity: 1; }
+  .task-item:hover .task-actions,
+  .task-item:focus-within .task-actions { opacity: 1; }
   .task-action-btn {
     width: 28px; height: 28px;
     border: 1px solid var(--border);
@@ -618,7 +623,7 @@ const I18N = {
     btnExport: '导出文件', btnImport: '导入文件', btnClear: '清除已完成',
     emptyAll: '暂无任务', emptyPending: '没有待完成的任务', emptyDone: '没有已完成的任务',
     toastAdded: '已添加', toastDeleted: '已删除', toastExported: '已导出',
-    toastImported: '已导入', toastCleared: '已清除', toastEmpty: '请输入内容',
+    toastImported: '已导入', toastCleared: '已清除', toastEmpty: '请输入内容', confirmClear: '清除所有已完成的任务？', toastInvalid: '这个文件读不了', editTitle: '编辑', deleteTitle: '删除',
     pbHigh: '重要', pbUrgent: '紧急',
     langCode: '中文', langFlag: '🇨🇳',
   },
@@ -633,7 +638,7 @@ const I18N = {
     btnExport: 'Export', btnImport: 'Import', btnClear: 'Clear Done',
     emptyAll: 'No tasks yet', emptyPending: 'Nothing pending', emptyDone: 'Nothing done yet',
     toastAdded: 'Added', toastDeleted: 'Deleted', toastExported: 'Exported',
-    toastImported: 'Imported', toastCleared: 'Cleared', toastEmpty: 'Please enter something',
+    toastImported: 'Imported', toastCleared: 'Cleared', toastEmpty: 'Please enter something', confirmClear: 'Clear every completed task?', toastInvalid: 'That file could not be read', editTitle: 'Edit', deleteTitle: 'Delete',
     pbHigh: 'Important', pbUrgent: 'Urgent',
     langCode: 'EN', langFlag: '🇺🇸',
   },
@@ -648,7 +653,7 @@ const I18N = {
     btnExport: 'エクスポート', btnImport: 'インポート', btnClear: '完了を削除',
     emptyAll: 'タスクなし', emptyPending: '未完了なし', emptyDone: '完了なし',
     toastAdded: '追加しました', toastDeleted: '削除しました', toastExported: 'エクスポートしました',
-    toastImported: 'インポートしました', toastCleared: '削除しました', toastEmpty: '内容を入力してください',
+    toastImported: 'インポートしました', toastCleared: '削除しました', toastEmpty: '内容を入力してください', confirmClear: '完了したタスクをすべて消しますか？', toastInvalid: 'ファイルを読めませんでした', editTitle: '編集', deleteTitle: '削除',
     pbHigh: '重要', pbUrgent: '緊急',
     langCode: '日本語', langFlag: '🇯🇵',
   },
@@ -663,7 +668,7 @@ const I18N = {
     btnExport: 'Exporter', btnImport: 'Importer', btnClear: 'Effacer terminé',
     emptyAll: 'Aucune tâche', emptyPending: 'Rien à faire', emptyDone: 'Rien de terminé',
     toastAdded: 'Ajouté', toastDeleted: 'Supprimé', toastExported: 'Exporté',
-    toastImported: 'Importé', toastCleared: 'Effacé', toastEmpty: 'Veuillez saisir quelque chose',
+    toastImported: 'Importé', toastCleared: 'Effacé', toastEmpty: 'Veuillez saisir quelque chose', confirmClear: 'Effacer toutes les tâches terminées ?', toastInvalid: 'Fichier illisible', editTitle: 'Modifier', deleteTitle: 'Supprimer',
     pbHigh: 'Important', pbUrgent: 'Urgent',
     langCode: 'FR', langFlag: '🇫🇷',
   },
@@ -678,7 +683,7 @@ const I18N = {
     btnExport: 'Exportar', btnImport: 'Importar', btnClear: 'Limpiar hechos',
     emptyAll: 'Sin tareas', emptyPending: 'Nada pendiente', emptyDone: 'Nada hecho',
     toastAdded: 'Agregado', toastDeleted: 'Eliminado', toastExported: 'Exportado',
-    toastImported: 'Importado', toastCleared: 'Limpiado', toastEmpty: 'Por favor ingrese algo',
+    toastImported: 'Importado', toastCleared: 'Limpiado', toastEmpty: 'Por favor ingrese algo', confirmClear: '¿Borrar todas las tareas hechas?', toastInvalid: 'No se pudo leer el archivo', editTitle: 'Editar', deleteTitle: 'Eliminar',
     pbHigh: 'Importante', pbUrgent: 'Urgente',
     langCode: 'ES', langFlag: '🇪🇸',
   },
@@ -693,7 +698,7 @@ const I18N = {
     btnExport: '내보내기', btnImport: '가져오기', btnClear: '완료 삭제',
     emptyAll: '할 일 없음', emptyPending: '미완료 없음', emptyDone: '완료 없음',
     toastAdded: '추가됨', toastDeleted: '삭제됨', toastExported: '내보내기 완료',
-    toastImported: '가져오기 완료', toastCleared: '삭제됨', toastEmpty: '내용을 입력해주세요',
+    toastImported: '가져오기 완료', toastCleared: '삭제됨', toastEmpty: '내용을 입력해주세요', confirmClear: '완료된 할 일을 모두 지울까요?', toastInvalid: '파일을 읽을 수 없습니다', editTitle: '편집', deleteTitle: '삭제',
     pbHigh: '중요', pbUrgent: '긴급',
     langCode: '한국어', langFlag: '🇰🇷',
   },
@@ -708,15 +713,40 @@ let isDark = false;
 
 // ── Init ──
 function init() {
-  const saved = localStorage.getItem('listify_tasks');
-  if (saved) tasks = JSON.parse(saved);
+  try {
+    const saved = localStorage.getItem('listify_tasks');
+    const parsed = saved ? JSON.parse(saved) : [];
+    const list = Array.isArray(parsed) ? parsed : (parsed && parsed.tasks) || [];
+    tasks = list.map(normalizeTask).filter(Boolean);
+  } catch (err) {
+    tasks = [];
+  }
   const savedLang = localStorage.getItem('listify_lang') || 'zh';
   const savedTheme = localStorage.getItem('listify_theme') || 'light';
   isDark = savedTheme === 'dark';
   document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
   document.getElementById('themeBtn').textContent = isDark ? '☀️' : '🌙';
-  setLang(savedLang, false);
+  setLang(I18N[savedLang] ? savedLang : 'zh', false);
   render();
+}
+
+function normalizeTask(raw, index) {
+  if (!raw || typeof raw !== 'object') return null;
+  const text = typeof raw.text === 'string' ? raw.text.trim() : '';
+  if (!text) return null;
+  const priority = raw.priority === 'high' || raw.priority === 'urgent' ? raw.priority : 'normal';
+  let created = raw.createdAt || raw.created_at || '';
+  if (typeof created !== 'string') created = '';
+  const id = raw.id == null || raw.id === '' ? `${Date.now()}-${index}-${Math.random().toString(36).slice(2, 6)}` : String(raw.id);
+  return { id, text: text.slice(0, 500), done: !!raw.done, priority, createdAt: created };
+}
+
+function formatDate(value) {
+  if (!value) return '';
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return String(value);
+  const locale = currentLang === 'zh' ? 'zh-CN' : currentLang === 'ja' ? 'ja-JP' : currentLang === 'ko' ? 'ko-KR' : currentLang === 'fr' ? 'fr-FR' : currentLang === 'es' ? 'es-ES' : 'en-US';
+  return d.toLocaleDateString(locale);
 }
 
 // ── Language ──
@@ -779,11 +809,11 @@ function addTask() {
   const t = I18N[currentLang];
   if (!text) { showToast(t.toastEmpty); return; }
   tasks.unshift({
-    id: Date.now(),
+    id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     text,
     done: false,
     priority: currentPriority,
-    createdAt: new Date().toLocaleDateString(currentLang === 'en' ? 'en-US' : currentLang === 'ja' ? 'ja-JP' : 'zh-CN'),
+    createdAt: new Date().toISOString(),
   });
   input.value = '';
   save();
@@ -793,13 +823,13 @@ function addTask() {
 
 // ── Toggle Done ──
 function toggleDone(id) {
-  const task = tasks.find(t => t.id === id);
+  const task = tasks.find(t => String(t.id) === String(id));
   if (task) { task.done = !task.done; save(); render(); }
 }
 
 // ── Delete ──
 function deleteTask(id) {
-  tasks = tasks.filter(t => t.id !== id);
+  tasks = tasks.filter(t => String(t.id) !== String(id));
   save();
   render();
   showToast(I18N[currentLang].toastDeleted);
@@ -807,22 +837,31 @@ function deleteTask(id) {
 
 // ── Edit ──
 function startEdit(id) {
-  const task = tasks.find(t => t.id === id);
+  const task = tasks.find(t => String(t.id) === String(id));
   if (!task) return;
-  const textEl = document.getElementById('text-' + id);
+  const item = [...document.querySelectorAll('.task-item')].find(el => el.dataset.id === id);
+  const textEl = item && item.querySelector('.task-text');
+  if (!textEl) return;
   const input = document.createElement('input');
   input.className = 'task-edit-input';
   input.value = task.text;
   textEl.replaceWith(input);
   input.focus();
   input.select();
-  const finish = () => {
+  let closed = false;
+  const finish = (commit) => {
+    if (closed) return;
+    closed = true;
     const v = input.value.trim();
-    if (v) task.text = v;
-    save(); render();
+    if (commit && v) task.text = v;
+    if (commit) save();
+    render();
   };
-  input.onblur = finish;
-  input.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); finish(); } if (e.key === 'Escape') render(); };
+  input.onblur = () => finish(true);
+  input.onkeydown = e => {
+    if (e.key === 'Enter') { e.preventDefault(); finish(true); }
+    if (e.key === 'Escape') { e.preventDefault(); input.onblur = null; finish(false); }
+  };
 }
 
 // ── Filter ──
@@ -869,25 +908,41 @@ function render() {
     const pbHtml = task.priority !== 'normal'
       ? `<span class="priority-badge pb-${task.priority}">${task.priority === 'high' ? t.pbHigh : t.pbUrgent}</span>`
       : '';
+    const safeId = escHtml(task.id);
     return `
-    <div class="task-item ${task.done ? 'done' : ''} priority-${task.priority}" id="item-${task.id}">
-      <div class="task-check" onclick="toggleDone(${task.id})">
+    <div class="task-item ${task.done ? 'done' : ''} priority-${escHtml(task.priority)}" data-id="${safeId}">
+      <button type="button" class="task-check" data-act="toggle">
         <span class="check-icon">✓</span>
-      </div>
+      </button>
       <div class="task-content">
-        <div class="task-text" id="text-${task.id}">${escHtml(task.text)}</div>
+        <div class="task-text">${escHtml(task.text)}</div>
         <div class="task-meta">
-          <span class="task-date">${task.createdAt || ''}</span>
+          <span class="task-date">${escHtml(formatDate(task.createdAt))}</span>
           ${pbHtml}
         </div>
       </div>
       <div class="task-actions">
-        <button class="task-action-btn edit-btn" onclick="startEdit(${task.id})" title="Edit">✎</button>
-        <button class="task-action-btn" onclick="deleteTask(${task.id})" title="Delete">✕</button>
+        <button type="button" class="task-action-btn edit-btn" data-act="edit" title="${escHtml(t.editTitle)}">✎</button>
+        <button type="button" class="task-action-btn del-btn" data-act="delete" title="${escHtml(t.deleteTitle)}">✕</button>
       </div>
     </div>`;
   }).join('');
 }
+
+document.getElementById('taskList').addEventListener('click', e => {
+  const btn = e.target.closest('[data-act]');
+  const item = e.target.closest('.task-item');
+  if (!btn || !item) return;
+  const id = item.dataset.id;
+  if (btn.dataset.act === 'toggle') toggleDone(id);
+  else if (btn.dataset.act === 'edit') startEdit(id);
+  else if (btn.dataset.act === 'delete') deleteTask(id);
+});
+document.getElementById('taskList').addEventListener('dblclick', e => {
+  const text = e.target.closest('.task-text');
+  const item = e.target.closest('.task-item');
+  if (text && item) startEdit(item.dataset.id);
+});
 
 function escHtml(s) {
   return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -900,13 +955,17 @@ function save() {
 
 // ── Export ──
 function exportFile() {
-  const data = { version: '1.0', lang: currentLang, exportedAt: new Date().toISOString(), tasks };
+  const payload = tasks.map(task => ({ ...task, created_at: (task.createdAt || '').slice(0, 10) }));
+  const data = { version: '1.0', lang: currentLang, exportedAt: new Date().toISOString(), tasks: payload };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `listify-${new Date().toLocaleDateString('zh-CN').replace(/\//g,'-')}.json`;
+  a.download = `listify-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a);
   a.click();
-  showToast(I18N[currentLang].toastExported + ' ↓');
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  showToast(I18N[currentLang].toastExported);
 }
 
 // ── Import ──
@@ -916,12 +975,15 @@ function importFile(event) {
   const reader = new FileReader();
   reader.onload = e => {
     try {
-      let data = JSON.parse(e.target.result);
-      if (Array.isArray(data)) tasks = data;
-      else if (data.tasks) tasks = data.tasks;
+      const data = JSON.parse(e.target.result);
+      const list = Array.isArray(data) ? data : (data && data.tasks);
+      if (!Array.isArray(list)) throw new Error('shape');
+      const next = list.map(normalizeTask).filter(Boolean);
+      if (!next.length && list.length) throw new Error('empty');
+      tasks = next;
       save(); render();
-      showToast(I18N[currentLang].toastImported + ' ↑');
-    } catch { showToast('⚠ Invalid file'); }
+      showToast(I18N[currentLang].toastImported);
+    } catch { showToast(I18N[currentLang].toastInvalid); }
   };
   reader.readAsText(file);
   event.target.value = '';
@@ -929,6 +991,8 @@ function importFile(event) {
 
 // ── Clear Done ──
 function clearDone() {
+  if (!tasks.some(t => t.done)) return;
+  if (!confirm(I18N[currentLang].confirmClear)) return;
   tasks = tasks.filter(t => !t.done);
   save(); render();
   showToast(I18N[currentLang].toastCleared);
