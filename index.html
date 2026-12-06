@@ -131,7 +131,7 @@
     transition: all .22s;
     display: inline-block;
   }
-  .btn-primary:hover { background: var(--acc2); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(139,111,71,.25); }
+  .btn-primary:hover { background: var(--acc2); }
   .btn-outline {
     padding: 14px 32px;
     background: transparent;
@@ -146,7 +146,7 @@
     transition: all .22s;
     display: inline-block;
   }
-  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
   /* MOCKUP */
   .mockup-wrap {
@@ -222,7 +222,7 @@
     padding: 28px;
     transition: transform .22s, box-shadow .22s;
   }
-  .feature-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,.08); }
+  .feature-card:hover { border-color: var(--accent); }
   .feature-icon { font-size: 1.6rem; margin-bottom: 14px; }
   .feature-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 500; margin-bottom: 8px; }
   .feature-desc { font-size: 0.78rem; color: var(--text2); line-height: 1.7; }
@@ -295,9 +295,9 @@
 </nav>
 
 <section class="hero">
-  <p class="hero-eyebrow">极简 · 优雅 · 高效</p>
-  <h1 class="hero-title">把每一天<br>整理得<em>有序</em></h1>
-  <p class="hero-sub">一款像纸质笔记本一样安静的待办清单。没有噪音，没有干扰——只有你和你需要做的事。</p>
+  <p class="hero-eyebrow">记在这台浏览器里</p>
+  <h1 class="hero-title">今天要做的，<br>写在<em>这里</em></h1>
+  <p class="hero-sub">待办、优先级、完成进度。数据在 localStorage 里，也可以导出成 JSON。没有账号。</p>
   <div class="hero-btns">
     <a class="btn-primary" href="todo-app.html">开始使用</a>
     <a class="btn-outline" href="#features">了解更多</a>
@@ -307,7 +307,7 @@
     <div class="mockup">
       <div class="mockup-header">
         <div class="mockup-logo">清单<em>·</em>list</div>
-        <div class="mockup-controls"><div class="mockup-dot d1"></div><div class="mockup-dot d2"></div><div class="mockup-dot d3"></div></div>
+        <div class="mockup-controls" style="font-size:.65rem;color:var(--text3);letter-spacing:.08em">LOCAL</div>
       </div>
       <div class="mockup-stats">
         <div class="ms"><div class="ms-n">5</div><div class="ms-l">全部</div></div>
